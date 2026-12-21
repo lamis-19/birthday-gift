@@ -16,127 +16,201 @@ body {
   background: #080808;
   color: #fff;
   font-family: Georgia, serif;
-  text-align: center;
+  overflow-x: hidden;
 }
 
 .screen {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  align-items: center;
   justify-content: center;
-  padding: 28px 20px;
+  align-items: center;
+  text-align: center;
+  padding: 30px 20px;
+}
+
+h1, h2 {
+  color: #ff2445;
+  font-weight: normal;
+}
+
+h1 {
+  font-size: 32px;
+  line-height: 1.4;
+}
+
+h2 {
+  font-size: 27px;
+  margin-bottom: 35px;
+}
+
+p {
+  line-height: 1.8;
+}
+
+button {
+  font-family: Georgia, serif;
+  cursor: pointer;
+}
+
+.open-button {
+  margin-top: 25px;
+  padding: 14px 27px;
+  background: #e60026;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  font-size: 17px;
+  box-shadow: 0 0 20px #e6002655;
+  transition: 0.3s;
+}
+
+.open-button:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 28px #ff2445aa;
 }
 
 #letter {
   display: none;
-  padding: 35px 20px;
-  max-width: 750px;
+  padding: 45px 20px 70px;
+  max-width: 850px;
   margin: auto;
+  text-align: center;
+  animation: fadeIn 1.2s ease;
 }
 
-.hearts {
-  color: #ff243f;
-  font-size: 24px;
-  letter-spacing: 8px;
-  margin: 20px 0;
-  animation: pulse 2s infinite;
+.paragraph {
+  margin: 30px auto;
+  font-size: 17px;
+  line-height: 1.9;
+  color: #f5f5f5;
+}
+
+.arabic {
+  direction: rtl;
+  text-align: center;
+  color: #ff9aaa;
+  font-size: 17px;
+  line-height: 2;
+  margin-top: 12px;
+}
+
+.photo-section {
+  margin: 55px auto;
+}
+
+.photo-section img {
+  width: 100%;
+  max-width: 420px;
+  border-radius: 15px;
+  border: 1px solid #ff244566;
+  box-shadow: 0 0 25px #e6002633;
+}
+
+.photo-caption {
+  color: #ff9aaa;
+  font-style: italic;
+  font-size: 16px;
+  margin-top: 15px;
+}
+
+.envelope-section {
+  margin: 60px auto 30px;
+  text-align: center;
+}
+
+.envelope {
+  width: 150px;
+  height: 100px;
+  margin: 25px auto;
+  position: relative;
+  background: #c90025;
+  border-radius: 5px;
+  cursor: pointer;
+  box-shadow: 0 0 25px #e6002644;
+  transition: transform 0.4s;
+}
+
+.envelope:hover {
+  transform: scale(1.05);
+}
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-left: 75px solid transparent;
+  border-right: 75px solid transparent;
+  border-top: 55px solid #ff2445;
+  transform-origin: top;
+  transition: transform 0.7s;
+  z-index: 2;
+}
+
+.envelope::after {
+  content: "❤️";
+  position: absolute;
+  top: 35px;
+  left: 0;
+  right: 0;
+  font-size: 25px;
+  z-index: 3;
+}
+
+.envelope.opened::before {
+  transform: rotateX(180deg);
+}
+
+.envelope-message {
+  display: none;
+  margin: 35px auto;
+  max-width: 650px;
+  animation: fadeIn 1s ease;
+}
+
+.envelope-message p {
+  color: #ff9aaa;
+  font-size: 17px;
+  line-height: 2;
+}
+
+.envelope-message .english {
+  color: white;
 }
 
 .heart {
-  color: #e60026;
-  font-size: 65px;
-  animation: pulse 1.5s infinite;
-}
-
-h1 {
-  color: #ff294b;
-  font-size: clamp(30px, 7vw, 46px);
-  margin: 20px 0 12px;
-}
-
-.subtitle {
-  color: #d5d5d5;
+  position: fixed;
+  color: #ff2445;
   font-size: 17px;
-  line-height: 1.7;
+  opacity: 0.5;
+  pointer-events: none;
+  animation: float 7s linear infinite;
+  z-index: 0;
 }
 
-button {
-  background: #b00020;
-  color: white;
-  border: 1px solid #ff526b;
-  padding: 15px 28px;
-  border-radius: 30px;
-  font-size: 16px;
-  margin: 25px 0;
-  cursor: pointer;
-  font-family: inherit;
-}
-
-button:active {
-  transform: scale(.96);
-}
-
-h2 {
-  color: #ff294b;
-  font-size: 30px;
-  margin: 15px 0 25px;
-}
-
-.letter-text {
-  text-align: left;
-  font-size: 17px;
-  line-height: 1.95;
-  color: #f1eeee;
-}
-
-.letter-text p {
-  margin: 0 0 22px;
-}
-
-.final {
-  color: #ff294b;
-  font-size: 21px;
-  margin: 30px 0;
-  line-height: 1.7;
-}
-
-.memories-subtitle {
-  color: #c9c9c9;
-  line-height: 1.7;
-  margin: -12px 0 25px;
-}
-
-.memories {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  max-width: 550px;
-  margin: 0 auto 25px;
-}
-
-.memories img {
-  display: block;
-  width: 100%;
-  height: 220px;
-  object-fit: cover;
-  border-radius: 13px;
-  border: 1px solid #9d1630;
-  box-shadow: 0 0 12px #5b001b55;
-}
-
-@keyframes pulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.08); }
-}
-
-@media (max-width: 380px) {
-  .memories img {
-    height: 165px;
+@keyframes float {
+  0% {
+    transform: translateY(100vh) scale(0.7);
+    opacity: 0;
   }
+  20% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(-10vh) scale(1.2);
+    opacity: 0;
+  }
+}
 
-  .letter-text {
-    font-size: 16px;
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 </style>
@@ -144,29 +218,23 @@ h2 {
 
 <body>
 
-<section class="screen" id="welcome">
-  <div class="hearts">❤️‍🔥 ❤️ ❤️‍🔥</div>
-  <div class="heart">♥</div>
+<div class="screen" id="welcome">
+  <h1>I have something for you… ❤️</h1>
+  <button class="open-button" onclick="openGift()">
+    Open Your Gift 🎁
+  </button>
+</div>
 
-  <h1>I have something for you…</h1>
-  <p class="subtitle">A little gift made just for you ❤️</p>
-
-  <button onclick="openGift()">Open Your Gift 🎁</button>
-
-  <div class="hearts">❤️ ❤️‍🔥 ❤️</div>
-</section>
-
-<section id="letter">
-  <div class="hearts">❤️‍🔥 ❤️ ❤️‍🔥</div>
+<div id="letter">
 
   <h2>Happy Birthday, My Love ❤️</h2>
 
-  <div class="letter-text">
+  <div class="paragraph">
+    <p>Happy birthday to the most special person in my life. ❤️</p>
+    <p class="arabic">كل سنة وأغلى حد في حياتي طيب ❤️</p>
+  </div>
 
-    <p>
-      Happy birthday to the most special person in my life. ❤️
-    </p>
-
+  <div class="paragraph">
     <p>
       Honestly, I don’t know what to say or where to start.
       You mean so much to me. I’m happy when I’m with you,
@@ -177,11 +245,27 @@ h2 {
       You mean the world to me. ❤️
     </p>
 
+    <p class="arabic">
+      حقيقي أنا مش عارفة أقول إيه ولا أبدأ منين، إنت بالنسبالي حاجات كتير أوي.
+      ببقى مبسوطة وأنا معاك، وشايفاك مبسوط ببقى مبسوطة، وببقى مبسوطة وأنا بتكلم معاك.
+      مش بعرف أتخيل حاجة في حياتي من غيرك، حتى في الوقت اللي مكناش سوا فيه،
+      عمرك ما كنت مجرد فترة في حياتي وبتعدي، إنت دنيا بالنسبالي. ❤️
+    </p>
+  </div>
+
+  <div class="paragraph">
     <p>
       I can never stay mad at you. That doesn’t mean I never
       get upset with you, but that’s not the point 😂❤️
     </p>
 
+    <p class="arabic">
+      مش بعرف أزعل منك، وده مش معناه إني مش بزعل يعني،
+      بس مش موضوعنا 😂❤️
+    </p>
+  </div>
+
+  <div class="paragraph">
     <p>
       I used to see people talking to the same person for more
       than a month and staying together for years, and I used
@@ -191,54 +275,87 @@ h2 {
       Me and Ahmed, almost three years? That’s so crazy! ❤️‍🔥
     </p>
 
+    <p class="arabic">
+      كنت ببص للناس اللي بتقعد أكتر من شهر بتكلم حد واحد وبيقعدوا سنين مع بعض،
+      وأقول إنهم هبل تقريبًا، وأستغرب إزاي عايشين كده، لحد ما وقعت أنا كمان 😂😭
+      ودلوقتي هنكمل تلات سنين، ولسه حاسة إني بحلم.
+      هكمل أنا وأحمد 3 سنين؟ حاجة غريبة موت بجد. ❤️‍🔥
+    </p>
+  </div>
+
+  <div class="paragraph">
     <p>
       Not gonna lie, you’re pretty lucky to have me in your
       life… but I guess I’m lucky to have you too. 😂❤️
     </p>
 
+    <p class="arabic">
+      ومش هكدب عليك، إنت محظوظ أوي إني في حياتك…
+      بس أظن إني أنا كمان محظوظة بيك 😂❤️
+    </p>
+  </div>
+
+  <div class="paragraph">
     <p>
       I really wish you all the best, always. I hope this year
       brings you lots of happiness and that you get everything
-      you wish for. No matter where you are or what you’re
-      doing, I’ll always be proud of you, my doctor. ❤️
+      you wish for. No matter where you are or what you’re doing,
+      I’ll always be proud of you, my doctor. ❤️
     </p>
 
+    <p class="arabic">
+      بتمنالك من كل قلبي الخير ليك دايمًا، ويا رب العام ده يكون عام الهنا على قلبك،
+      وتحقق فيه كل حاجة بتتمناها ونفسك فيها. ومهما كنت وفين ما كنت،
+      هبقى دايمًا فخورة بيك يا دكتوري. ❤️
+    </p>
+  </div>
+
+  <div class="paragraph">
     <p>
       I love you, Ahmed, and I love everything about us.
-      Happy birthday, my love. I hope you’re always happy and
-      safe, and I hope we spend many more years together.
+      Happy birthday, my love. I hope you’re always happy
+      and safe, and I hope we spend many more years together.
       May God always keep you in my life. ❤️‍🔥
     </p>
 
+    <p class="arabic">
+      بحبك يا أحمد، وبحب كل حاجة بينا. كل سنة وإنت معايا وبخير،
+      وعقبال سنين كتير وإحنا سوا. ربنا يخليك ليا يا حبيبي. ❤️‍🔥
+    </p>
   </div>
 
-  <div class="final">
-    Happiest birthday to my favorite man. ❤️‍🔥
+  <div class="photo-section">
+    <img src="IMG_6798.jpeg" alt="Our favorite picture">
+    <p class="photo-caption">My favorite picture of us ❤️</p>
   </div>
 
-  <div class="hearts">❤️ ❤️‍🔥 ❤️</div>
+  <div class="envelope-section">
+    <p style="color:#ff9aaa; font-size:18px;">
+      And one last little surprise… ❤️
+    </p>
 
-  <h2>Our Little Memories ❤️‍🔥</h2>
-  <p class="memories-subtitle">
-    Four pictures, a thousand feelings.
-  </p>
+    <div class="envelope" id="envelopeButton"
+         onclick="openEnvelope()"></div>
 
-  <div class="memories">
-    <img src="D5019741-BE68-4EFD-A9FB-9C6EBDCC32DA.jpeg"
-         alt="Our memory 1">
+    <p style="color:#aaa; font-size:14px;">
+      Tap the envelope ❤️
+    </p>
 
-    <img src="EA88DFCD-5387-4330-B01B-F80D787C9F53.png"
-         alt="Our memory 2">
+    <div class="envelope-message" id="envelopeMessage">
+      <p class="english">One more thing, just for you… ❤️</p>
 
-    <img src="IMG_6798.jpeg"
-         alt="Our memory 3">
+      <p class="english">
+        No matter how far life takes us, you'll always be a
+        beautiful part of my story. ❤️
+      </p>
 
-    <img src="IMG_6979.jpeg"
-         alt="Our memory 4">
+      <p dir="rtl">
+        مهما أخدتنا الحياة بعيد عن بعض، هتفضل دايمًا جزء جميل من حكايتي. ❤️
+      </p>
+    </div>
   </div>
 
-  <div class="hearts">Made with love ❤️‍🔥</div>
-</section>
+</div>
 
 <script>
 function openGift() {
@@ -246,8 +363,45 @@ function openGift() {
   document.getElementById("letter").style.display = "block";
   window.scrollTo(0, 0);
 }
+
+function openEnvelope() {
+  const button = document.getElementById("envelopeButton");
+  const message = document.getElementById("envelopeMessage");
+
+  if (button.classList.contains("opened")) return;
+
+  button.classList.add("opened");
+
+  setTimeout(function() {
+    message.style.display = "block";
+    message.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+  }, 700);
+}
+
+// Floating red hearts
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "♥";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (6 + Math.random() * 5) + "s";
+  heart.style.fontSize = (10 + Math.random() * 13) + "px";
+
+  document.body.appendChild(heart);
+
+  setTimeout(function() {
+    heart.remove();
+  }, 11000);
+}
+
+setInterval(createHeart, 1300);
 </script>
 
 </body>
 </html>
 
+
+ 
